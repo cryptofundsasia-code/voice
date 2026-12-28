@@ -26,7 +26,12 @@ function Download([string]$url,[string]$file){
 function Model([string]$tag,[string]$name,[string]$folder){
  if(Test-Path "$folder/.ready"){return}
  Download "https://github.com/k2-fsa/sherpa-onnx/releases/download/$tag/$name.tar.bz2" "$name.tar.bz2"
- tar.exe -xf "$name.tar.bz2"
+ Write-Host "Extracting $name"
+ if(Get-Command python.exe -ErrorAction SilentlyContinue | Where-Object { $_.Source -notmatch 'WindowsApps' }){
+   python.exe -m tarfile -e "$name.tar.bz2" .
+ }else{
+   & "$env:SystemRoot\System32\tar.exe" -xf "$name.tar.bz2"
+ }
  Check $name
  Remove-Item "$name.tar.bz2"
  if($name -ne $folder){Rename-Item $name $folder}
@@ -35,8 +40,10 @@ function Model([string]$tag,[string]$name,[string]$folder){
 Push-Location $PSScriptRoot
 try{
  if($Stage -in @("All","Compile")){
- $vs=& "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
- if(!$vs){throw 'Install Visual Studio 2022 Build Tools with Desktop development with C++'}
+ $locator="${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
+ if(!(Test-Path $locator)){throw 'Missing Visual Studio. Use the prebuilt Voice Windows ZIP from GitHub Actions and run CaiDat.cmd.'}
+ $vs=& $locator -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+ if(!$vs){throw 'Use the prebuilt Voice Windows ZIP from GitHub Actions and run CaiDat.cmd, or install Desktop development with C++ from Visual Studio Installer to compile.'}
  & .\icon.ps1
  npx.cmd --yes --package=typescript@5.7.3 tsc ui/app.ts --target ES2020 --strict --outFile ui/app.js
  Check 'TypeScript'
@@ -60,7 +67,13 @@ try{
    Download 'https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/lexicon-vi.txt' lexicon-vi.txt
    Remove-Item piper/espeak-ng-data -Recurse -Force -ErrorAction SilentlyContinue
  }else{
-   py -3.11-64 -m venv py
+   if($env:pythonLocation -and (Test-Path "$env:pythonLocation\python.exe")){
+     & "$env:pythonLocation\python.exe" -m venv py
+   }elseif(Get-Command py.exe -ErrorAction SilentlyContinue){
+     py.exe -3.11-64 -m venv py
+   }elseif(Test-Path "$env:LOCALAPPDATA\Programs\Python\Python311\python.exe"){
+     & "$env:LOCALAPPDATA\Programs\Python\Python311\python.exe" -m venv py
+   }else{throw 'Install Python 3.11 x64: winget install -e --id Python.Python.3.11'}
    Check 'Python 3.11 x64'
    .\py\Scripts\python.exe -m pip install "https://github.com/pnnbao97/VieNeu-TTS/archive/63aead5deb7b21c1301c6e4dcd6be1edf19a1bbb.zip"
    Check 'VieNeu SDK'
@@ -75,5 +88,6 @@ try{
    $link.WorkingDirectory=$Destination
    $link.Save()
  }
+ Set-Content ".installed" "OK" -Encoding ASCII
  Write-Host "OK: $Destination\Voice.exe"
 }finally{Pop-Location}

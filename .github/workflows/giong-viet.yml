@@ -35,6 +35,19 @@ jobs:
       - name: Compile Windows studio
         shell: pwsh
         run: ./studio/install.ps1 -Arch ${{ matrix.arch }} -Stage Compile -Destination "$env:RUNNER_TEMP/voice"
+      - name: Prepare precompiled installer
+        shell: pwsh
+        run: |
+          $dir = "$env:RUNNER_TEMP/voice"
+          Copy-Item studio/install.ps1,studio/CaiDat.cmd $dir
+          Copy-Item studio/tests $dir -Recurse
+          Set-Content "$dir/arch.txt" '${{ matrix.arch }}' -Encoding ASCII
+          if (!(Test-Path "$dir/Voice.exe") -or !(Test-Path "$dir/voice-core.exe")) { throw 'Missing binaries' }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GiongViet-win-${{ matrix.arch }}
+          path: ${{ runner.temp }}/voice/
+          if-no-files-found: error
       - name: Install Vietnamese models
         shell: pwsh
         run: ./studio/install.ps1 -Arch ${{ matrix.arch }} -Stage Models -Destination "$env:RUNNER_TEMP/voice"

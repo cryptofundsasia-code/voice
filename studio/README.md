@@ -2,7 +2,18 @@
 
 Ứng dụng Windows độc lập trong thư mục studio. Nhập tiếng Việt hoặc thu âm, chép lời, chọn giọng đọc lại, nghe và xuất WAV. Giao diện WinForms dùng WebView2 hiển thị HTML và TypeScript đã biên dịch trong ứng dụng. Không cần mở trình duyệt hay chạy máy chủ khi dùng cấu hình mặc định.
 
-## Cài từ Terminal
+## Bản Windows biên dịch sẵn cho CMD
+
+Trong [GitHub Actions](https://github.com/cryptofundsasia-code/voice/actions/workflows/giong-viet.yml), chọn lần chạy có bước Upload artifact thành công. Đăng nhập GitHub để tải GiongViet-win-x64.zip ở mục Artifacts. Gói được tạo sau bước biên dịch, trước kiểm thử mô hình. Giải nén toàn bộ vào thư mục mới có quyền ghi, ví dụ C:\Users\Admin\GiongViet. Không di chuyển sau khi cài. Cần Internet cho lần đầu, Python 3.11 x64 kèm launcher để chạy Turbo, WebView2 và VC++ Redistributable. Không cần Visual Studio, Node hay .NET SDK. Nếu thiếu Python, dùng `winget install -e --id Python.Python.3.11` rồi mở lại CMD.
+
+```cmd
+cd /d "%USERPROFILE%\GiongViet"
+CaiDat.cmd
+```
+
+CaiDat.cmd nằm trong gói đã giải nén và chỉ dùng với các tệp đã biên dịch. Khi cài xong, chạy lại tệp này để mở ứng dụng. Bản x86 dùng Piper. Bản ZIP chưa chứa các mô hình.
+
+## Tự biên dịch từ Terminal
 
 Trên máy dựng Windows x64, cài Git, .NET SDK 8, Node.js 22 kèm npm, Visual Studio 2022 Build Tools với Desktop development with C++ và Windows SDK. Cần Python 3.11 x64 kèm Python Launcher cho Turbo. Máy chạy cần Microsoft Edge WebView2 Runtime và Visual C++ Redistributable 2015–2022 đúng kiến trúc. Dùng PowerShell từ một đường dẫn ngắn. Lần dựng cần Internet.
 
