@@ -34,7 +34,7 @@ class Studio : Form {
             }
             try {Take.Load("test.giong");return 2;}catch(InvalidDataException){return 0;}
         }
-        ApplicationConfiguration.Initialize();
+        Application.EnableVisualStyles(); Application.SetCompatibleTextRenderingDefault(false);
         Application.Run(new Studio()); return 0;
     }
     public Studio(){
@@ -60,7 +60,7 @@ class Studio : Form {
                 core.WebMessageReceived+=async (_,e)=>{
                     if(busy)return;
                     busy=true;
-                    try {await Handle(JsonSerializer.Deserialize<Request>(e.WebMessageAsJson)!);}
+                    try {await ProcessRequest(JsonSerializer.Deserialize<Request>(e.WebMessageAsJson)!);}
                     catch(Exception ex){Send(ex.Message);}
                     finally{busy=false;}
                 };
@@ -85,7 +85,7 @@ class Studio : Form {
         string err=await read;
         if(proc.ExitCode!=0)throw new Exception("Lỗi bộ máy "+proc.ExitCode+" • "+err[Math.Max(0,err.Length-420)..]);
     }
-    async Task Handle(Request q){
+    async Task ProcessRequest(Request q){
         string wav=job+"/clip.wav",txt=job+"/text.txt";
         if(q.op=="ready"){Send("Sẵn sàng • Xử lý trên máy");return;}
         if(q.op=="stop"){mic?.StopRecording();return;}
@@ -122,7 +122,7 @@ class Studio : Form {
                     try{
                         writer?.Dispose();mic?.Dispose();mic=null;
                         if(a.Exception!=null)throw a.Exception;
-                        await Handle(q with {op="captured"});
+                        await ProcessRequest(q with {op="captured"});
                     }catch(Exception e){Send(e.Message);}finally{busy=false;}
                 };
                 mic.StartRecording();Send("Đang ghi • Tối đa 10 phút");return;

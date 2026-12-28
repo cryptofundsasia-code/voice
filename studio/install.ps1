@@ -1,6 +1,7 @@
 param(
  [ValidateSet('x64','x86')][string]$Arch='x64',
  [switch]$Lite,[switch]$NoShortcut,
+ [ValidateSet("All","Compile","Models")][string]$Stage="All",
  [string]$Destination
 )
 $ErrorActionPreference='Stop'
@@ -8,7 +9,7 @@ if(!$IsWindows -and $env:OS -ne 'Windows_NT'){throw 'Windows only'}
 if(!$Destination){$Destination=Join-Path $env:LOCALAPPDATA "LongNgo\GiongViet-$Arch"}
 $Destination=[IO.Path]::GetFullPath($Destination)
 if($Arch -eq 'x86'){$Lite=$true}
-if(Test-Path "$Destination\Voice.exe"){throw 'Choose a new -Destination. Existing installation preserved.'}
+if($Stage -ne "Models" -and (Test-Path "$Destination\Voice.exe")){throw 'Choose a new -Destination. Existing installation preserved.'}
 [Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12
 $ProgressPreference='SilentlyContinue'
 function Check([string]$task){if($LASTEXITCODE -ne 0){throw "$task failed ($LASTEXITCODE)"}}
@@ -22,6 +23,7 @@ function Model([string]$tag,[string]$name,[string]$folder){
 }
 Push-Location $PSScriptRoot
 try{
+ if($Stage -ne "Models"){
  $vs=& "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
  if(!$vs){throw 'Install Visual Studio 2022 Build Tools with Desktop development with C++'}
  & .\icon.ps1
@@ -36,8 +38,10 @@ try{
  dotnet publish Voice.csproj -c Release -r "win-$Arch" --self-contained true -o $Destination
  Check '.NET'
  Copy-Item voice-core.exe $Destination
+ }
  Set-Location $Destination
  if(!(Test-Path sherpa-onnx-c-api.dll)){throw 'Missing native sherpa runtime'}
+ if($Stage -eq "Compile"){return}
  Model asr-models sherpa-onnx-zipformer-vi-30M-int8-2026-02-09 asr
  if($Lite){
    Model tts-models vits-piper-vi_VN-vais1000-medium piper
@@ -52,6 +56,7 @@ try{
    .\py\Scripts\python.exe -X utf8 turbo.py prepare
    Check 'VieNeu ONNX'
  }
+ if($Stage -eq "Models"){return}
  & "$PSScriptRoot\tests\smoke.ps1" -Root $Destination
  if(!$NoShortcut){
    $link=(New-Object -ComObject WScript.Shell).CreateShortcut("$([Environment]::GetFolderPath('Desktop'))\Giong Viet $Arch.lnk")
