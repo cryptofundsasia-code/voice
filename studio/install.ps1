@@ -1,7 +1,7 @@
 param(
  [ValidateSet('x64','x86')][string]$Arch='x64',
  [switch]$Lite,[switch]$NoShortcut,
- [ValidateSet("All","Compile","Models")][string]$Stage="All",
+ [ValidateSet("All","Compile","Models","Resume")][string]$Stage="All",
  [string]$Destination
 )
 $ErrorActionPreference='Stop'
@@ -9,21 +9,32 @@ if(!$IsWindows -and $env:OS -ne 'Windows_NT'){throw 'Windows only'}
 if(!$Destination){$Destination=Join-Path $env:LOCALAPPDATA "LongNgo\GiongViet-$Arch"}
 $Destination=[IO.Path]::GetFullPath($Destination)
 if($Arch -eq 'x86'){$Lite=$true}
-if($Stage -ne "Models" -and (Test-Path "$Destination\Voice.exe")){throw 'Choose a new -Destination. Existing installation preserved.'}
+if($Stage -in @("All","Compile") -and (Test-Path "$Destination\Voice.exe")){throw 'Choose a new -Destination. Existing installation preserved.'}
 [Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12
 $ProgressPreference='SilentlyContinue'
 function Check([string]$task){if($LASTEXITCODE -ne 0){throw "$task failed ($LASTEXITCODE)"}}
-function Download([string]$url,[string]$file){Invoke-WebRequest -UseBasicParsing -Uri $url -OutFile $file}
+function Download([string]$url,[string]$file){
+ Write-Host "Downloading $file"
+ if(Get-Command curl.exe -ErrorAction SilentlyContinue){
+   curl.exe -fsSL --connect-timeout 20 --max-time 180 --retry 2 --retry-delay 3 -o "$file.part" $url
+   Check $file
+ }else{
+   Invoke-WebRequest -UseBasicParsing -TimeoutSec 180 -Uri $url -OutFile "$file.part"
+ }
+ Move-Item -Force "$file.part" $file
+}
 function Model([string]$tag,[string]$name,[string]$folder){
+ if(Test-Path "$folder/.ready"){return}
  Download "https://github.com/k2-fsa/sherpa-onnx/releases/download/$tag/$name.tar.bz2" "$name.tar.bz2"
  tar.exe -xf "$name.tar.bz2"
  Check $name
  Remove-Item "$name.tar.bz2"
  if($name -ne $folder){Rename-Item $name $folder}
+ New-Item -ItemType File -Path "$folder/.ready" -Force | Out-Null
 }
 Push-Location $PSScriptRoot
 try{
- if($Stage -ne "Models"){
+ if($Stage -in @("All","Compile")){
  $vs=& "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
  if(!$vs){throw 'Install Visual Studio 2022 Build Tools with Desktop development with C++'}
  & .\icon.ps1

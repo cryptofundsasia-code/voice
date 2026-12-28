@@ -56,3 +56,13 @@ MIT © 2026 Long Ngo áp dụng cho mã mới trong studio. Phần TinyASR GPL �
 
 - [VieNeu-TTS](https://github.com/pnnbao97/VieNeu-TTS) và [trọng số Turbo](https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Turbo) của Phạm Nguyễn Ngọc Bảo, Apache-2.0. CIT Voice Studio của Cuongyd196, Apache-2.0.
 - [Sherpa-ONNX](https://github.com/k2-fsa/sherpa-onnx) Apache-2.0, [Zipformer vi](https://huggingface.co/hynt/Zipformer-30M-RNNT-6000h), [Piper VAIS](https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html), ONNX Runtime, NAudio, WebView2 và các phụ thuộc giữ điều khoản riêng.
+
+### Tiếp tục khi mạng gián đoạn
+
+Nếu đã biên dịch xong và dừng ở bước tải mô hình, chạy lại với cùng kiến trúc, đường dẫn cài và lựa chọn Lite. Ví dụ cho bản x64 mặc định
+
+```powershell
+.\studio\install.ps1 -Arch x64 -Stage Resume
+```
+
+Mỗi gói giải nén thành công có dấu .ready. Tùy chọn Resume bỏ qua bước biên dịch, kiểm tra lại STT/TTS sau khi tải và tạo lối tắt. Kiểm thử độc lập giao diện và hợp đồng SDK trong thư mục studio bằng Node 22.13+ và Python 3.11 với `node tests/ui.mjs` và `python -B tests/adapter.py`. Hai kiểm thử này dùng đối tượng giả lập.
