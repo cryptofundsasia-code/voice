@@ -1,0 +1,11 @@
+bin/
+obj/
+voice.ico
+ui/app.js
+native/c-api.h
+build.cmd
+*.exe
+*.obj
+*.wav
+*.giong
+__pycache__/

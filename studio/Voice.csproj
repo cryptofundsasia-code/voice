@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <ApplicationIcon>voice.ico</ApplicationIcon>
+    <Authors>Long Ngo</Authors>
+    <Version>0.1.0</Version>
+    <EnableDefaultItems>false</EnableDefaultItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="*.cs" />
+    <PackageReference Include="org.k2fsa.sherpa.onnx.runtime.$(RuntimeIdentifier)" Version="1.13.5"/>
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.2903.40"/>
+    <PackageReference Include="NAudio.WinMM" Version="2.2.1"/>
+    <EmbeddedResource Include="ui/index.html;ui/app.js" />
+    <None Include="turbo.py;LICENSE;README.md" CopyToOutputDirectory="PreserveNewest"/>
+  </ItemGroup>
+</Project>

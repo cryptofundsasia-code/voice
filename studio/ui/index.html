@@ -1,0 +1,21 @@
+<!doctype html><html lang="vi"><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef3f7;color:#152d43;font:15px 'Segoe UI',sans-serif}header,footer,.row,nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{background:#102a41;color:white;padding:20px 5%;font-size:21px;font-weight:650}
+svg{width:40px;height:40px}small,footer{font-size:13px;font-weight:400}small{margin-left:auto;color:#93f2d4}
+main{width:90%;margin:24px auto}article{background:white;border-radius:16px;border:1px solid #d7e1eb;padding:20px;margin:16px 0;box-shadow:0 6px 22px #18364a08}
+button,select{font:600 14px 'Segoe UI';padding:11px 16px;border:1px solid #ccd8e2;color:#153853;border-radius:9px;background:white;cursor:pointer}
+button:hover{border-color:#008779;background:#e2f7f4}button:disabled{opacity:.48;cursor:default}
+#tts,#record{background:#006e63;color:white;border-color:transparent}#record.live{background:#c44042}
+select{min-width:190px}label{font-weight:600}textarea{width:100%;height:clamp(135px,32vh,430px);resize:vertical;font:18px/1.65 'Segoe UI';color:#152d43;border:none;padding:12px 0;margin:10px 0;outline-color:#007e72}nav{border-top:1px solid #e4ebf0;padding-top:16px}
+.push{margin-left:auto}#status{color:#086a62;overflow-wrap:anywhere}#count,footer{color:#53687a}footer{margin-top:20px;border-top:1px solid #d5dee6;padding-top:12px}
+</style>
+<header><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="#137e78"/><path d="M8 18v5m6-12v17m6-22v28m6-22v16m6-10v5" stroke="#adffe1" stroke-width="3" stroke-linecap="round"/></svg>Giọng Việt<small>● &nbsp; Ngoại tuyến &nbsp; / &nbsp; CPU</small></header>
+<main><div class="row"><button id="record">● &nbsp; Ghi âm</button><button id="stt">Chép lời từ WAV</button><button class="push" id="open">Mở phiên</button></div>
+<article><div class="row"><label for="voice">Giọng đọc lại</label><select id="voice"></select><span id="count" class="push"></span></div>
+<textarea id="text" aria-label="Văn bản tiếng Việt" placeholder="Nhập tiếng Việt để tạo giọng, hoặc ghi âm để chép lời…" spellcheck="false"></textarea>
+<nav><button id="tts">Tạo giọng</button><button id="play">▷ Nghe WAV</button><button id="export" class="push">Xuất WAV</button><button id="save">Lưu phiên</button></nav></article>
+<div id="status" role="status">Đang nạp danh sách giọng…</div>
+<footer>Long Ngo &nbsp; / &nbsp; Giọng Việt 0.1<span class="push">Phiên .giong lưu cả văn bản, giọng đọc và WAV gốc.</span></footer></main>
+<script>/*APP*/</script></html>
