@@ -1,0 +1,11 @@
+title: Giọng Việt Studio
+lang: vi
+# Serve the static index.html. Keep the original README and the Windows
+# project in Git only. Preserve /web/ and its relative /models/ URLs.
+exclude:
+  - README.md
+  - studio/
+  - src/
+  - include/
+  - Cargo.toml
+  - Cargo.lock
