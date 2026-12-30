@@ -2,7 +2,8 @@ name: Giọng Việt · Mẫu âm thanh cho trang giới thiệu
 on:
   workflow_dispatch:
   push:
-    paths: ['.github/workflows/voice-samples.yml']
+    branches: [main]
+    paths: ['.github/workflows/voice-samples.yml', 'voice-assets/sample.txt']
 permissions:
   contents: read
 jobs:
@@ -12,7 +13,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          sparse-checkout: studio
+          sparse-checkout: |
+            studio
+            voice-assets
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:
@@ -24,11 +27,11 @@ jobs:
           python -X utf8 turbo.py prepare
           if ($LASTEXITCODE) { throw "VieNeu" }
           $voices = Get-Content voices.json -Raw | ConvertFrom-Json
-          $sample = @("Hải Đăng","Mai Anh","Thùy Dung") | Where-Object { $_ -in $voices }
+          $sample = @(@("Hải Đăng","Mai Anh","Thùy Dung") | Where-Object { $_ -in $voices })
           $names = @(($sample + $voices) | Select-Object -Unique -First 3)
           mkdir clips
           $names | ConvertTo-Json -AsArray | Set-Content clips/names.json -Encoding utf8
-          'Xin chào, đây là Giọng Việt. Bạn có thể chuyển lời nói thành văn bản, rồi chọn một giọng đọc để nghe lại ngay trên máy tính của mình.' | Set-Content sample.txt -Encoding utf8
+          Copy-Item ../voice-assets/sample.txt sample.txt
           for ($i=0; $i -lt 3; $i++) {
             python -X utf8 turbo.py speak sample.txt "clips/$i.wav" $names[$i]
             if ($LASTEXITCODE) { throw "TTS" }
