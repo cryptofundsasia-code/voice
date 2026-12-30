@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="vi"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Giọng Việt Studio · Chép lời và tạo giọng nói trên Windows</title>
+<meta name="description" content="Phần mềm Windows chép lời và đọc văn bản tiếng Việt ngay trên máy tính. Ghi âm thử, tìm hiểu kiến trúc, kết quả kiểm thử và cách cài đặt.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="voice-assets/logo.svg"><link rel="stylesheet" href="voice-assets/style.css">
+<script defer src="voice-assets/site.js"></script></head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+<symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0m-7 7v4M8 22h8"/></symbol>
+<symbol id="text" viewBox="0 0 24 24"><path d="M6 2h9l5 5v14H5V2zm8 0v6h6M9 12h7m-7 4h5"/></symbol>
+<symbol id="wave" viewBox="0 0 24 24"><path d="M2 10v4m5-9v14m5-17v20m5-15v10m5-7v4"/></symbol>
+<symbol id="win" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M2 2h9v9H2zm11 0h9v9h-9zM2 13h9v9H2zm11 0h9v9h-9z"/></symbol>
+</defs></svg>
+<header><div class="wrap bar"><a class="brand" href="#gioi-thieu"><img src="voice-assets/logo.svg" width="37" height="37" alt="">Giọng Việt</a>
+<nav aria-label="Điều hướng"><a href="#gioi-thieu" aria-current="location">Giới thiệu</a><a href="#kien-truc">Kiến trúc</a><a href="#tu-danh-gia">Tự đánh giá</a><a href="#cach-dung">Cách dùng</a></nav>
+<a class="repo" href="https://github.com/cryptofundsasia-code/voice/tree/main/studio">GitHub <svg><use href="#out"/></svg></a></div></header>
+<main>
+<section id="gioi-thieu"><div class="wrap intro">
+<div class="copy"><div class="tag"><span></span> GIỌNG VIỆT STUDIO &nbsp; / &nbsp; v0.1</div>
+<h1>Từ lời nói<br>đến <em>văn bản.</em><br>Và ngược lại.</h1>
+<p>Chép lời từ bản ghi và đọc văn bản bằng giọng Việt. Sau khi cài đặt, bạn có thể làm cả hai ngay trên máy Windows khi không có Internet.</p>
+<div class="actions"><a class="btn" href="#cai-dat"><svg><use href="#win"/></svg>Tải cho Windows</a><a class="plain" href="#cach-dung">Xem cách dùng <span>↓</span></a></div>
+</div>
+<div class="demo"><canvas aria-hidden="true"></canvas>
+<div class="player">
+<div class="top"><strong>Thu âm thử</strong><span id="format">WAV · 16 kHz</span></div>
+<div class="track"><button id="play" aria-label="Bắt đầu ghi âm"><svg><use href="#mic"/></svg></button><button id="listen" aria-label="Nghe lại" hidden>▶</button><input id="seek" disabled type="range" min="0" max="1000" value="0" aria-label="Tua bản ghi"><output>0:00</output><a id="save" download="GiongViet.wav" aria-label="Tải bản ghi WAV" hidden><svg><use href="#down"/></svg></a></div>
+<audio preload="metadata"></audio><small id="note" role="status">Nhấn micro để ghi tối đa 30 giây ngay trên thiết bị.</small>
+</div></div>
+</div></section>
+<section id="kien-truc" class="block wrap"><div class="eyebrow">01 &nbsp; / &nbsp; KIẾN TRÚC</div><h2>Một phiên, hai chiều xử lý</h2>
+<div class="cards">
+<article><i><svg><use href="#mic"/></svg></i><h3>Chép lời <b>STT</b></h3><p>Thu từ micro hoặc nhập WAV. Lõi C++ dùng Zipformer tiếng Việt để nhận dạng từng đoạn trên CPU.</p><small>Zipformer 30M · ONNX Runtime</small></article>
+<article><i><svg><use href="#text"/></svg></i><h3>Lưu phiên <b>.giong</b></h3><p>Ứng dụng lưu văn bản, mã giọng và WAV trong một tệp. Khi mở lại, ứng dụng kiểm tra dữ liệu bằng SHA-256.</p><small>WinForms · WebView2 · TypeScript</small></article>
+<article><i><svg><use href="#wave"/></svg></i><h3>Tạo giọng <b>TTS</b></h3><p>Chọn giọng có sẵn để đọc văn bản. Trên x64, VieNeu Turbo chạy qua SDK Python và xuất âm thanh WAV 48 kHz.</p><small>VieNeu v3 Turbo · ONNX FP32</small></article>
+</div>
+<details><summary>Vì sao cần lưu WAV gốc?</summary><p>Văn bản không giữ được mọi ngữ điệu, nhịp thở và âm thanh nền. Muốn nghe lại đúng bản thu, hãy lưu phiên trước khi tạo giọng mới. Giọng đã chọn chỉ dùng để đọc lại, ứng dụng không nhận diện danh tính người nói.</p></details></section>
+<section id="tu-danh-gia"><div class="block wrap split"><div><div class="eyebrow">02 &nbsp; / &nbsp; TỰ ĐÁNH GIÁ</div><h2>Đã kiểm tra những gì?</h2><p>Kết quả ngày 28/12/2026 trên máy chạy Windows Server 2022 của GitHub Actions.</p><a class="plain" href="https://github.com/cryptofundsasia-code/voice/actions/runs/52238798144">Xem nhật ký kiểm thử <svg><use href="#out"/></svg></a></div>
+<div class="results"><article><strong>Windows x64</strong><b>Đạt</b><p>Đã chép lời từ WAV, lưu và mở lại phiên, phát hiện WAV bị sửa, tạo giọng rồi nhận dạng lại âm thanh.</p></article>
+<article><strong>Windows x86</strong><b>Còn lỗi</b><p>Bản dựng 32-bit chép được lời nhưng Piper gặp lỗi từ điển khi đọc lại. Nên dùng x64 nếu máy hỗ trợ.</p></article>
+<article><strong>Hiệu năng và độ chính xác</strong><b>Chưa đo</b><p>Chưa có số liệu về RAM, độ trễ và tỉ lệ lỗi từ theo vùng miền. Cần kiểm tra micro trên Windows 10 và 11 thực tế.</p></article></div></div></section>
+<section id="cach-dung" class="block wrap split"><div><div class="eyebrow">03 &nbsp; / &nbsp; CÁCH DÙNG</div><h2>Bắt đầu trên Windows</h2>
+<p>Bản x64 cần Python 3.11 64-bit, WebView2 và Visual C++ Redistributable. Lần cài đầu cần Internet để tải mô hình.</p>
+<a class="btn" id="cai-dat" href="https://github.com/cryptofundsasia-code/voice/actions/runs/52238798144/artifacts/18027553265"><svg><use href="#down"/></svg>Tải ZIP x64 · 81 MB</a>
+<small>Đăng nhập GitHub trước khi tải.</small></div>
+<div class="guide"><details open><summary>1. Cài ứng dụng</summary><p>Giải nén toàn bộ ZIP vào thư mục có quyền ghi rồi nhấp đúp <code>CaiDat.cmd</code>. Không cần Visual Studio. Nếu thiếu Python, chạy lệnh sau trong CMD rồi mở lại cửa sổ dòng lệnh.</p>
+<div class="command"><code>winget install -e --id Python.Python.3.11</code><button>Sao chép</button></div></details>
+<details><summary>2. Chép lời từ micro hoặc WAV</summary><p>Chọn <strong>Ghi âm</strong> rồi <strong>Dừng và chép lời</strong>, hoặc chọn <strong>Chép lời từ WAV</strong>. Dùng WAV PCM 16 bit đơn kênh, 8–48 kHz, tối đa 10 phút và 64 MiB. Kiểm tra tên riêng và con số.</p></details>
+<details><summary>3. Chọn giọng và xuất âm thanh</summary><p>Lưu phiên gốc trước khi sửa. Nhập tối đa 3.000 ký tự, chọn giọng rồi bấm <strong>Tạo giọng</strong>. Dùng <strong>Nghe WAV</strong> để kiểm tra và <strong>Xuất WAV</strong> để lưu âm thanh.</p></details>
+<details><summary>4. Lưu và khôi phục phiên</summary><p>Chọn <strong>Lưu phiên</strong> để tạo tệp <code>.giong</code>. Chọn <strong>Mở phiên</strong> để đọc lại tệp này. Tệp chứa âm thanh và văn bản chưa mã hóa, hãy cân nhắc trước khi chia sẻ.</p></details>
+<details><summary>Nếu liên kết tải báo lỗi 404?</summary><p>Đăng nhập GitHub rồi mở <a href="https://github.com/cryptofundsasia-code/voice/actions/workflows/giong-viet.yml">danh sách bản dựng</a>. Chọn lượt chạy có tác vụ x64 thành công, tìm <strong>Artifacts → GiongViet-win-x64</strong>. Nếu tệp đã hết hạn, xem <a href="https://github.com/cryptofundsasia-code/voice/tree/main/studio#readme">hướng dẫn biên dịch</a>.</p></details></div></section></main>
+<footer><div class="wrap"><strong>Giọng Việt Studio</strong><span>© 2026 Long Ngo · <a href="https://github.com/cryptofundsasia-code/voice/blob/main/studio/LICENSE">MIT cho mã Studio</a></span><a href="#gioi-thieu">Về đầu trang ↑</a></div></footer>
+</body></html>

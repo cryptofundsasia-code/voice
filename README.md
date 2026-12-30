@@ -1,3 +1,13 @@
+# Giọng Việt Studio
+
+[Trang giới thiệu](https://cryptofundsasia-code.github.io/voice/) · [Kiến trúc](https://cryptofundsasia-code.github.io/voice/#kien-truc) · [Tự đánh giá](https://cryptofundsasia-code.github.io/voice/#tu-danh-gia) · [Cách dùng](https://cryptofundsasia-code.github.io/voice/#cach-dung)
+
+Phần mềm Windows chép lời và đọc văn bản tiếng Việt trên CPU. [Mã nguồn và hướng dẫn cài đặt](studio/README.md) · [Giấy phép MIT cho Studio](studio/LICENSE) · Long Ngo.
+
+Trang tĩnh gồm `index.html` và `voice-assets/`. Micro cần HTTPS hoặc localhost. Bản ghi thử được xử lý trong trình duyệt. Phần TinyASR bên dưới giữ nguyên giấy phép riêng.
+
+---
+
 # tinyasr
 
 **tinyasr** is a lightweight speech recognition library and collection of quantized INT4 models bringing competitive, multilingual ASR accuracy at a tiny download size (~30–38 MiB per model) for 75 languages to every device — mobile, desktop, and browser (WebAssembly).
